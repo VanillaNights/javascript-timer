@@ -10,20 +10,26 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
+    background: linear-gradient(to right, #cad0ff, #e3e3e3);
 }
+/*
+#timer-container {
+    background-color: #F5F5F5;
+}*/
 :root {
     --primary-color: #1e40af;
     --secondary-color: #facc15;
-    --background-color: #f3f4f6;
+    --background-color: #dbdef9;
     --text-color: #111827;
 }
 .input-style {
     @apply text-center border rounded-lg w-19 pl-3.5;
+    background-color: var(--background-color);
 }
 .gradient-border {
     position: relative;
     border: 3px solid transparent;
-    background: transparent;
+    background-clip: padding-box;
 }
 .gradient-border::before {
     content: "";
@@ -36,7 +42,4 @@ body {
     -webkit-mask-composite: xor;
     mask-composite: exclude;
     pointer-events: none;
-}
-.gradient-background {
-    background: linear-gradient(to right, #cad0ff, #e3e3e3);
 }
