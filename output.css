@@ -260,6 +260,9 @@
     border-style: var(--tw-border-style);
     border-width: 1px;
   }
+  .bg-\[var\(--background-color\)\] {
+    background-color: var(--background-color);
+  }
   .bg-black {
     background-color: var(--color-black);
   }
@@ -313,11 +316,12 @@ body {
   justify-content: center;
   align-items: center;
   min-height: 100vh;
+  background: linear-gradient(to right, #cad0ff, #e3e3e3);
 }
 :root {
   --primary-color: #1e40af;
   --secondary-color: #facc15;
-  --background-color: #f3f4f6;
+  --background-color: #dbdef9;
   --text-color: #111827;
 }
 .input-style {
@@ -327,11 +331,12 @@ body {
   border-width: 1px;
   padding-left: calc(var(--spacing) * 3.5);
   text-align: center;
+  background-color: var(--background-color);
 }
 .gradient-border {
   position: relative;
   border: 3px solid transparent;
-  background: transparent;
+  background-clip: padding-box;
 }
 .gradient-border::before {
   content: "";
@@ -344,9 +349,6 @@ body {
   -webkit-mask-composite: xor;
   mask-composite: exclude;
   pointer-events: none;
-}
-.gradient-background {
-  background: linear-gradient(to right, #cad0ff, #e3e3e3);
 }
 @property --tw-border-style {
   syntax: "*";
