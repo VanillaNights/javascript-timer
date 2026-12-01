@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+*{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+:root {
+    --primary-color: #1e40af;
+    --secondary-color: #facc15;
+    --background-color: #f3f4f6;
+    --text-color: #111827;
+}
+.input-style {
+    @apply text-center border rounded-lg w-19 pl-3.5;
+}
+.gradient-border {
+    position: relative;
+    border: 3px solid transparent;
+    background: transparent;
+}
+.gradient-border::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    padding: 3px;
+    border-radius: inherit;
+    background: linear-gradient(to right, #243748, #4b749f);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+}
+.gradient-background {
+    background: linear-gradient(to right, #cad0ff, #e3e3e3);
+}
