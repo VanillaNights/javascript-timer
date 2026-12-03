@@ -115,8 +115,8 @@ function updateTimer() {
             audio.play();
             //alert("Time's up!");
 
-            const popup = document.getElementById("finished-popup");
-            popup.style.display = "block";
+            const popup = document.getElementById("popup");
+            popup.style.display = "flex";
             return;
         }
 
@@ -187,3 +187,11 @@ function closePopup() {
     const popup = document.getElementById("popup");
     popup.style.display = "none";
 }
+//CIRCLE PROGRESS BAR ---------------------------------------
+const progressRing = document.querySelector("#progress-ring");
+const circumference = 2 * Math.PI * 155;
+progressRing.style.strokeDasharray = circumference;
+
+const progress = remainingTime / totalTime;
+progressRing.style.strokeDashoffset =
+    circumference * (1 - progress);
