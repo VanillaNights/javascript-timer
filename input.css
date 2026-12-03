@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-*{
+* {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
@@ -10,52 +10,60 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    color: var(--text-color);
-
 
     background-color: var(--background-color);
     background-image:
-            linear-gradient( to right, var(--background-color-2) 1px, transparent 1px ),
-            linear-gradient( to bottom, var(--background-color-2) 1px, transparent 1px );
+        repeating-linear-gradient(to right, #949597 0 1.2px, transparent 1px 30px),
+        repeating-linear-gradient(to bottom, #949597 0 1.2px, transparent 1px 30px);
     background-size: 30px 30px;
-}
-/*
-#timer-container {
-    background-color: #F5F5F5;
-}*/
-:root {
-    --primary-color: #b1c2d2; /* Light Blue */
-    --primary-color-2: #022B3A; /* Dark Blue */
 
-    --secondary-color: #f3bb71;
-    --tertiary-color: #aec2a6;
-    --fourth-color: #eaafb3;
-    --fifth-color: #f1705b;
-    --background-color: #efe5e5;
-    --background-color-2: #8b8b89;
-    --border-color: #243748;
-    --text-color: #02080c;
-}
-.input-style {
-    @apply text-center rounded-lg w-19 pl-3.5;
-    @apply border-3 border-[var(--primary-color-2)];
-}
-
-#timer-circle {
     position: relative;
 }
-#timer-circle::after {
-    content: "";
-    position: absolute;
-    transform-origin: bottom center;
-    animation: shrink 1s linear forwards;
+
+:root {
+    --background-color: #ece4d9;
+    --text-color: #949597; /*also used for grid lines*/
+
+    /*--default-theme-color: #404E7C;*/
+    --default-theme-color: #b1c2d2;
+    --default-theme-color-match: #022B3A;
+
+    --theme-color-1: #b1c2d2;
+    --theme-color-2: #f2bc74;
+    --theme-color-3: #aec2a6;
+    --theme-color-4: #ebaeb3;
+    --theme-color-5: #f06f5a;
+    
 }
 
-@keyframes shrink {
-    0% {
-        transform: scaleY(1);
-    }
-    100% {
-        transform: scaleY(0);
-    }
+/*  INPUTS */
+.input-styles {
+    @apply w-28 h-8 text-center pl-3 rounded-lg border-none bg-white/70;
+    
+}
+/* START PAUSE RESUME BUTTONS */
+.button-styles {
+    @apply cursor-pointer w-27 h-8 rounded-lg text-[var(--default-theme-color-match)] shadow-[3px_3px_0px_rgba(0,0,0,0.18)];
+}
+.button-styles:hover {
+    @apply bg-gray-400/60;
+}
+.button-styles:active {
+    @apply bg-gray-500;
+}
+/* SUGGEST BUTTONS */
+.suggestButton-styles {
+    @apply cursor-pointer w-25 h-8 rounded-es-2xl;
+}
+.suggestButton-styles:hover {
+    @apply bg-gray-400/60;
+}
+.suggestButton-styles:active {
+    @apply bg-gray-400;
+}
+
+
+/* MENU CONTROLS */
+.menu-controls {
+    @apply w-30 h-9 rounded-2xl bg-black text-[#e8ecf2] text-sm;
 }

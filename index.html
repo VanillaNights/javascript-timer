@@ -3,87 +3,114 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Timer</title>
+    <title>Document</title>
     <link href="./output.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=settings" />
+    <!--GOOGLE LINKS-->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=chevron_right" />
 </head>
 <body>
-    <!--Timer Container ------------------------------------------------------------------------->
-    <div id="timer-container" class="relative gap-10 size-135 border-none bg-[var(--primary-color)]   shadow-[10px_10px_0px_0px_rgba(0,0,0,0.66)] rounded-xl flex flex-col items-center justify-center p-4">
-        
-        <!--Settings-->
-        <div id="settings" class="absolute top-4 right-4 cursor-pointer flex flex-row items-center gap-2 mb-4">
-            <div id="settings-icon" class="cursor-pointer color=[var(--primary-color2)]">
-                <span class="material-symbols-outlined">
-                    settings
-                </span>
-            </div>
-        </div>
-        <!--Time Display-->
-        <div id="timer-circle" 
-            class="flex justify-center items-center text-4xl font-bold mb-4 size-80 rounded-full border-none">
+    <!-- CAT GIF -->
+     <div class="fixed -bottom-35 -left-15">
+        <img id="cat-gif" src="./gif/cat_sleeps.gif" alt="cat is sleeping">
+     </div>
 
-            <svg class="absolute inset-0 size-full -rotate-90"
+     <!-- MENU EXPAND -->
+      <div class="fixed top-5 w-300 h-20 bg-[var(--background-color)] border border-[var(--text-color)] rounded-4xl
+        shadow-[3px_3px_0_0_rgba(0,0,0,0.8)] flex items-center justify-start">
+        <!-- MENU CONTROLS -->
+        <div id="menu-controls" class="w-110 gap-3 flex justify-center h-fit">
+            <button id="menu-controls" class="menu-controls">Stopwatch</button>
+            <button id="menu-controls" class="menu-controls">Alarm</button>
+            <button id="menu-controls" class="menu-controls">World Clock</button>
+        </div>
+      </div>
+
+     <!-- USER PROGRESS TODAY -->
+      <div id="user-progress-open" onclick="open_user_progress()"
+        class="absolute top-40 -left-1 w-15 h-10 bg-[#e8ecf2] 
+        flex items-center justify-end border-2 rounded-e-xl cursor-pointer">
+
+        <span class="material-symbols-outlined">
+            chevron_right
+        </span>
+      </div>
+
+      <div id="user-progress"
+        class="hidden absolute top-40 left-0 items-start justify-start min-h-50 min-w-60 bg-[#e8ecf2] rounded-lg
+        backdrop-blur-lg shadow-[3px_3px_0_0_rgba(0,0,0,0.8)] pl-10">
+        <div class="w-full">
+            <h2 class="font-semibold text-gray-800">Today's progress</h2>
+            <p id="subject-00" class="text-sm text-gray-600">No sessions recorded yet.</p>
+        </div>
+      </div>
+
+    <!-- THE MAIN DIV!!! -->
+    <div id="timer-container" 
+    class=" relative w-115 h-135 flex flex-col justify-center items-center gap-6
+    backdrop-blur-lg shadow-[6px_6px_0_0_rgba(0,0,0,0.8)] rounded-3xl
+    bg-[var(--default-theme-color)]">
+    
+        <!-- SUBJECT -->
+        <div id="user-subject"
+            class="w-fit h-fit">
+            <input type="text" placeholder="subject" class="w-50 h-8 text-center pl-3 rounded-lg border-none bg-white/70">
+        </div>
+
+        <!-- CIRCLE TIMER-->
+        <div id="circle-timer"
+            class="relative flex justify-center items-center text-4xl font-bold mb-4 size-80">
+
+            <svg class="absolute insert-0 size-full -rotate-90"
                 viewBox="0 0 320 320">
+                <circle cx="160" cy="160" r="150" stroke="var(--theme-color-5)" stroke-width="5" fill="none" />
 
-                <circle
-                    cx="160"
-                    cy="160"
-                    r="155"
-                    fill="none"
-                    stroke="#022B3A"
-                    stroke-width="5"
-                    stroke-dasharray="974"
-                    stroke-dashoffset="0"
-                    
-                    id="progress-ring"
-                />
             </svg>
-
-            <!--Time Display-->
-            <span class="time-display">00</span>
-            <span>:</span>
-            <span class="time-display">00</span>
-            <span>:</span>
-            <span class="time-display">00</span>
-        </div>
-
-        <!--Time Inputs-->
-        <div class="flex flex-row items-center gap-2">
-            <div id="time-inputs" class="flex flex-col items-center">
-                <input type="number" id="hours" min="0" max="23" placeholder="0" class="input-style">
-                <label for="hours">Hours</label>
+            
+            <!-- TIMERS SPANS IN CIRCLE -->
+            <div id="display-span-timers"
+                class="flex text-gray-700">
+                <span id="display-hours">00</span>
+                <p>:</p>
+                <span id="display-minutes">00</span>
+                <p>:</p>
+                <span id="display-seconds">00</span>
             </div>
 
-            <div id="time-inputs" class="flex flex-col items-center rounded-lg p-2">
-                <input type="number" id="minutes" min="0" max="59" placeholder="0" class="input-style">
-                <label for="minutes">Minutes</label>
-            </div>
+        </div><!-- END OF CIRCLE TIMER -->
 
-            <div id="time-inputs" class="flex flex-col items-center rounded-lg p-2">
-                <input type="number" id="seconds" min="0" max="59" placeholder="0" class="input-style">
-                <label for="seconds">Seconds</label>
-            </div>
+        <!-- INPUTS -->
+        <div id="inputs"
+            class="flex justify-around items-center w-90 h-fit">
+
+            <input type="number" id="hours" placeholder="Hour" min="0" max="23" 
+                class="border input-styles">
+            <input type="number" id="minutes" placeholder="Minute" min="0" max="59"
+                class="border input-styles">
+            <input type="number" id="seconds" placeholder="Second" min="0" max="59"
+                class="border input-styles">
+
         </div>
 
-        <!--Time Button-->
-        <div id="time-button" class="flex flex-col gap-3 flex-wrap items-center h-10">
-            <button onclick="startTimer()" id="start-button" class="basis-full text-center cursor-pointer">Start</button>
-            <button onclick="pauseTimer()" id="pause-button" class="hidden basis-full text-center cursor-pointer">Pause</button>
-            <button onclick="resetTimer()" id="reset-button" class="hidden basis-full text-center cursor-pointer">Reset</button>
+        <!-- CONTROLS -->
+        <div id="controls" 
+            class="flex gap-4 justify-center items-center w-90 h-fit">
+
+            <button id="start-btn" onclick="run()" class="button-styles bg-[var(--theme-color-2)]">Start</button>
+            <button id="pause-btn" class="hidden button-styles bg-[var(--theme-color-3)]">Pause</button>
+            <button id="reset-btn" onclick="reset()" class="button-styles bg-[var(--theme-color-4)]">Reset</button>
         </div>
 
-        <!--FINISHED POPUP-->
-        <div id="popup" class="hidden absolute inset-0 bg-black/50 bg-opacity-50 flex items-center justify-center size-full rounded-xl">
-            <div class="bg-white p-6 rounded-lg w-60 h-60 flex flex-col justify-center items-center gap-5">
-                <h2 class="text-xl font-bold mb-4">Time's Up!</h2>
-                <p class="mb-4">Your timer has finished.</p>
-                <button onclick="closePopup()" class="bg-[var(--primary-color)] text-white py-2 px-4 rounded w-20 h-10 cursor-pointer">OK</button>
-            </div>
-        </div>
-    </div>
+        <!-- SUGGESTED TIMERS -->
+         <div id="suggested-timers"
+            class="absolute top-10 -left-25 flex flex-col gap-7">
 
+            <button id="suggest-10" class="suggestButton-styles bg-[var(--theme-color-2)]">10 minutes</button>
+            <button id="suggest-15" class="suggestButton-styles bg-[var(--theme-color-3)]">15 minutes</button>
+            <button id="suggest-30" class="suggestButton-styles bg-[var(--theme-color-4)]">30 minutes</button>
+            <button id="suggest-60" class="suggestButton-styles bg-[var(--theme-color-1)]">60 minutes</button>
+         </div>
 
+    </div><!-- END OF MAIN DIV -->
     <script src="js.js"></script>
 </body>
 </html>
