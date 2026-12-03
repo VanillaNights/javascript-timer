@@ -1,0 +1,39 @@
+    // FIRST DISPLAY
+    if (h < 10) {display_hour.textContent = "0" + h} else {display_hour.textContent = h }
+    if (m < 10) {display_minute.textContent = "0" + m} else {display_minute.textContent = m }
+    if (s < 10) {display_second.textContent = "0" + s} else {display_second.textContent = s }
+
+    timeInterval = setInterval(() => {
+        console.log(`h is ${h} and m is ${m} and s is ${s}`);
+        let m_is_reduced = false;
+
+        // WHEN FINISHED
+        if ( h == 0 && m == 0 && s == 0) { clearInterval(timeInterval) };
+
+        if (m_is_reduced) {
+            if ( m < 10 ) {display_minute.textContent = "0" + m }
+            else {display_minute.textContent = m }; //this sould deal with the 1 sec delay for the m that I need.
+            m_is_reduced = false;
+        }
+
+        if ( s > 0) { // ------------------
+            s--;
+            if ( s < 10 ) { display_second.textContent = "0" + s }
+            else display_second.textContent = s;
+        }
+        else if ( s == 0 ) {
+            s = 59;
+            display_second.textContent = s
+            if ( m > 0 || h > 0) {
+                console.log(`s is now ${s}`)
+                m--; // but this should happen one secound later... how do I do that?
+                //okay so m is now -- but I won't display it yet!
+                m_is_reduced = true;
+            }
+        }//--------------------------------
+        if ( m == 0 && s == 0 && h > 0) {
+            h--;
+            m = 59;
+        }
+
+    }, 1000);
