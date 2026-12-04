@@ -2,8 +2,6 @@
 
 * {
     box-sizing: border-box;
-    margin: 0;
-    padding: 0;
 }
 body {
     display: flex;
@@ -32,7 +30,8 @@ body {
     --theme-color-2: #f2bc74;
     --theme-color-3: #aec2a6;
     --theme-color-4: #ebaeb3;
-    --theme-color-5: #f06f5a;
+    --theme-color-5: #f06f5a; /*A23E48 another good red*/
+    --dark-red: #A23E48;
     
 }
 
@@ -43,7 +42,7 @@ body {
 }
 /* START PAUSE RESUME BUTTONS */
 .button-styles {
-    @apply cursor-pointer w-27 h-8 rounded-lg text-[var(--default-theme-color-match)] shadow-[3px_3px_0px_rgba(0,0,0,0.18)];
+    @apply cursor-pointer w-27 h-8 rounded-lg text-[var(--default-theme-color-match)] shadow-[3px_3px_0px_rgba(0,0,0,0.18)] transition-transform duration-500 ease-in-out;
 }
 .button-styles:hover {
     @apply bg-gray-400/60;
@@ -53,7 +52,10 @@ body {
 }
 /* SUGGEST BUTTONS */
 .suggestButton-styles {
-    @apply cursor-pointer w-25 h-8 rounded-es-2xl;
+    @apply cursor-pointer w-25 h-8 rounded-es-2xl transition-transform duration-500 ease-in-out;
+}
+.suggestButton-styles.moved {
+    transform: translateX(150px);
 }
 .suggestButton-styles:hover {
     @apply bg-gray-400/60;
@@ -65,5 +67,19 @@ body {
 
 /* MENU CONTROLS */
 .menu-controls {
-    @apply w-30 h-9 rounded-2xl bg-black text-[#e8ecf2] text-sm;
+    @apply w-30 h-9 rounded-2xl bg-black text-[#e8ecf2] text-sm cursor-pointer;
 }
+.menu-controls:hover {
+    @apply bg-gray-400/90;
+}
+.menu-controls:active {
+    @apply bg-gray-300;
+}
+.notebook-bg {
+    display: flex;
+    background-image:
+        linear-gradient(to right, transparent 50px, var(--theme-color-5) 50px 52px, transparent 52px),
+        repeating-linear-gradient(to bottom, #949597 0 1.2px, transparent 1.2px 30px);
+}
+
+

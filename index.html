@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <link href="./output.css" rel="stylesheet">
-    <!--GOOGLE LINKS-->
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=chevron_right" />
+    <!--GOOGLE LINK-->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=chevron_right,keyboard_arrow_left,settings" />
 </head>
 <body>
     <!-- CAT GIF -->
@@ -25,92 +25,91 @@
         </div>
       </div>
 
-     <!-- USER PROGRESS TODAY -->
-      <div id="user-progress-open" onclick="open_user_progress()"
-        class="absolute top-40 -left-1 w-15 h-10 bg-[#e8ecf2] 
-        flex items-center justify-end border-2 rounded-e-xl cursor-pointer">
+     <!----------------------------------------------------------------------------------------------------->
 
-        <span class="material-symbols-outlined">
-            chevron_right
-        </span>
-      </div>
+    <!--the div bellow is because we want the suggested buttons to have lower z-index that the timer-container and 
+    you can't have that when the suggested-timers are inside timer-container cause they all get the same z-index -->
+    <div class="w-fit h-fit relative">
+        <!-- THE MAIN DIV!!! -->
+        <div id="timer-container" 
+        class=" relative w-115 h-135 flex flex-col justify-center items-center gap-6
+        backdrop-blur-lg shadow-[6px_6px_0_0_rgba(0,0,0,0.8)] rounded-3xl
+        bg-[var(--default-theme-color)] z-100">
 
-      <div id="user-progress"
-        class="hidden absolute top-40 left-0 items-start justify-start min-h-50 min-w-60 bg-[#e8ecf2] rounded-lg
-        backdrop-blur-lg shadow-[3px_3px_0_0_rgba(0,0,0,0.8)] pl-10">
-        <div class="w-full">
-            <h2 class="font-semibold text-gray-800">Today's progress</h2>
-            <p id="subject-00" class="text-sm text-gray-600">No sessions recorded yet.</p>
-        </div>
-      </div>
+            <!-- SETTINGS -->
+            <span class="material-symbols-outlined absolute top-4 right-5 cursor-pointer">
+                settings
+            </span>
 
-    <!-- THE MAIN DIV!!! -->
-    <div id="timer-container" 
-    class=" relative w-115 h-135 flex flex-col justify-center items-center gap-6
-    backdrop-blur-lg shadow-[6px_6px_0_0_rgba(0,0,0,0.8)] rounded-3xl
-    bg-[var(--default-theme-color)]">
-    
-        <!-- SUBJECT -->
-        <div id="user-subject"
-            class="w-fit h-fit">
-            <input type="text" placeholder="subject" class="w-50 h-8 text-center pl-3 rounded-lg border-none bg-white/70">
-        </div>
-
-        <!-- CIRCLE TIMER-->
-        <div id="circle-timer"
-            class="relative flex justify-center items-center text-4xl font-bold mb-4 size-80">
-
-            <svg class="absolute insert-0 size-full -rotate-90"
-                viewBox="0 0 320 320">
-                <circle cx="160" cy="160" r="150" stroke="var(--theme-color-5)" stroke-width="5" fill="none" />
-
-            </svg>
-            
-            <!-- TIMERS SPANS IN CIRCLE -->
-            <div id="display-span-timers"
-                class="flex text-gray-700">
-                <span id="display-hours">00</span>
-                <p>:</p>
-                <span id="display-minutes">00</span>
-                <p>:</p>
-                <span id="display-seconds">00</span>
+            <!-- SUBJECT -->
+            <div id="user-subject"
+                class="w-fit h-fit">
+                <input type="text" placeholder="subject" class="w-50 h-8 text-center pl-3 rounded-lg border-none bg-white/70">
             </div>
 
-        </div><!-- END OF CIRCLE TIMER -->
+            <!-- CIRCLE TIMER-->
+            <div id="circle-timer"
+                class="relative flex justify-center items-center text-4xl font-bold mb-4 size-80">
 
-        <!-- INPUTS -->
-        <div id="inputs"
-            class="flex justify-around items-center w-90 h-fit">
+                <svg class="absolute insert-0 size-full -rotate-90"
+                    viewBox="0 0 320 320">
+                    <circle cx="160" cy="160" r="150" stroke="var(--theme-color-5)" stroke-width="5" fill="none" />
 
-            <input type="number" id="hours" placeholder="Hour" min="0" max="23" 
-                class="border input-styles">
-            <input type="number" id="minutes" placeholder="Minute" min="0" max="59"
-                class="border input-styles">
-            <input type="number" id="seconds" placeholder="Second" min="0" max="59"
-                class="border input-styles">
+                </svg>
+                
+                <!-- TIMERS SPANS IN CIRCLE -->
+                <div id="display-span-timers"
+                    class="flex text-gray-700">
+                    <span id="display-hours">00</span>
+                    <p>:</p>
+                    <span id="display-minutes">00</span>
+                    <p>:</p>
+                    <span id="display-seconds">00</span>
+                </div>
 
-        </div>
+            </div><!-- END OF CIRCLE TIMER -->
 
-        <!-- CONTROLS -->
-        <div id="controls" 
-            class="flex gap-4 justify-center items-center w-90 h-fit">
+            <!-- INPUTS -->
+            <div id="inputs"
+                class="flex justify-around items-center w-90 h-fit">
 
-            <button id="start-btn" onclick="run()" class="button-styles bg-[var(--theme-color-2)]">Start</button>
-            <button id="pause-btn" class="hidden button-styles bg-[var(--theme-color-3)]">Pause</button>
-            <button id="reset-btn" onclick="reset()" class="button-styles bg-[var(--theme-color-4)]">Reset</button>
-        </div>
+                <input type="number" id="hours" placeholder="Hour" min="0" max="23" 
+                    class="border input-styles">
+                <input type="number" id="minutes" placeholder="Minute" min="0" max="59"
+                    class="border input-styles">
+                <input type="number" id="seconds" placeholder="Second" min="0" max="59"
+                    class="border input-styles">
 
-        <!-- SUGGESTED TIMERS -->
+            </div>
+
+            <!-- CONTROLS -->
+            <div id="controls" 
+                class="flex gap-4 justify-center items-center w-90 h-fit">
+
+                <button id="start-btn" onclick="run()" class="button-styles bg-[var(--theme-color-3)]">Start</button>
+                <button id="pause-btn" onclick="pause()" class="hidden button-styles bg-[var(--theme-color-4)]">Pause</button>
+                <button id="reset-btn" onclick="reset()" class="button-styles bg-[var(--theme-color-2)]">Reset</button>
+            </div>
+        </div><!-- END OF MAIN DIV -->
+
+        <!-- SUGGESTED TIMERS & USER PROGRESS -->
          <div id="suggested-timers"
-            class="absolute top-10 -left-25 flex flex-col gap-7">
+            class="absolute top-10 -left-25 flex flex-col gap-7 z-10">
 
             <button id="suggest-10" class="suggestButton-styles bg-[var(--theme-color-2)]">10 minutes</button>
             <button id="suggest-15" class="suggestButton-styles bg-[var(--theme-color-3)]">15 minutes</button>
             <button id="suggest-30" class="suggestButton-styles bg-[var(--theme-color-4)]">30 minutes</button>
             <button id="suggest-60" class="suggestButton-styles bg-[var(--theme-color-1)]">60 minutes</button>
+            <button id="progress" onclick="open_progress()"   class="suggestButton-styles bg-[var(--theme-color-5)]">Progress</button>
+         </div>
+         <div id="progress-container" 
+            class="hidden absolute top-0 left-0 w-115 h-135 flex-col justify-items-start rounded-3xl bg-amber-50 z-101 pt-8 pl-16">
+            <h2 class="font-bold mb-1">Todays Progress</h2>
+            <p>No progress saved for today.</p>
          </div>
 
-    </div><!-- END OF MAIN DIV -->
+    </div><!-- END OF suggested-timers AND TIMER-CONTAINER(MAIN) Z-INDEX PROBLEM -->
+
     <script src="js.js"></script>
 </body>
 </html>
