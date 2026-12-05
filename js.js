@@ -32,9 +32,6 @@ function run() {
     //One more important thing: You're overwriting display_hour
     //  with a number. After that, it no longer refers to your
     //  HTML element. better approach is to create a new variable.
-    dh = Number(display_hour.textContent);
-    dm = Number(display_minute.textContent);
-    ds = Number(display_second.textContent);
     
     h = Number(hour.value);
     m = Number(minute.value);
@@ -133,6 +130,8 @@ function reset() {
     second.disabled = false;
 
     cat.src = "./gif/cat_sleeps.gif"
+
+    suggestButtons.forEach((item) => item.classList.remove("moved"));
 }
 
 let resume = false;
@@ -164,8 +163,18 @@ function pause() {
 const suggestButtons = document.querySelectorAll("#suggested-timers button");
 const progress_btn = document.getElementById("progress");
 const progress_container = document.getElementById("progress-container");
+const progress_close = document.getElementById("progress-close");
 // BUTTONS MOVMENT ANIMATIONS
 suggestButtons.forEach((button) => {
+    // DISPLAY
+    display_hour = document.getElementById("display-hours");
+    display_minute = document.getElementById("display-minutes");
+    display_second = document.getElementById("display-seconds");
+    // INPUTS
+    h = document.getElementById("hours");
+    m = document.getElementById("minutes");
+    s = document.getElementById("seconds");
+
     button.addEventListener("click", () => {
         const wasMoved = button.classList.contains("moved");
 
@@ -173,10 +182,38 @@ suggestButtons.forEach((button) => {
 
         if (!wasMoved) button.classList.add("moved");
         if (button !== progress_btn) progress_container.classList.remove("notebook-bg");
+        if (button === suggestButtons[0]) { // 10
+            display_hour.textContent = "00"; h.value = 0;
+            display_second.textContent = "00"; s.value = 0;
+            display_minute.textContent = "10";
+            m.value = "10";
+        }
+        else if (button === suggestButtons[1]) {  // 15
+            display_hour.textContent = "00"; h.value = 0;
+            display_second.textContent = "00"; s.value = 0;
+            display_minute.textContent = "15";
+            m.value = "15";
+        }
+        else if (button === suggestButtons[2]) { // 30
+            display_hour.textContent = "00"; h.value = 0;
+            display_second.textContent = "00"; s.value = 0;
+            display_minute.textContent = "30";
+            m.value = "30";
+        }
+        else if (button === suggestButtons[3]) { // 60
+            display_minute.textContent = "00"; m.value = 0;
+            display_second.textContent = "00"; s.value = 0;
+            display_hour.textContent = '01';
+            h.value = 1;
+        }
         
     });
 });
 
 progress_btn.addEventListener("click", () => {
     progress_container.classList.add("notebook-bg");
+});
+progress_close.addEventListener("click", () => {
+    progress_container.classList.remove("notebook-bg");
+    suggestButtons[4].classList.remove("moved");
 });
