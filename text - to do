@@ -1,0 +1,11 @@
+ o the circle shrink.
+ o the user needs to be able to see the progress when they click on pause.
+ o THE WHOLE PAUSE SYSTEM IS BUGGED!
+ o when the user is done with their timer (even though I added reset() 
+   after everything is done) they can't just set another time and start. 
+   something prevents it.
+o I need to add some settings but ugh.
+o instead of working on progress css, start actually doing the storing and 
+  calculating...
+o stopwatch? alarm? world clock? you kidding me? who do you think I am? 
+  Brendan Eich??
